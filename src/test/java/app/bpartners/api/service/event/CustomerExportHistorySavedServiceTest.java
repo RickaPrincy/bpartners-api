@@ -8,7 +8,7 @@ import static org.mockito.Mockito.*;
 import app.bpartners.api.endpoint.event.SesConf;
 import app.bpartners.api.endpoint.event.model.CustomerExportHistorySaved;
 import app.bpartners.api.file.FileWriter;
-import app.bpartners.api.file.bucket.BucketComponent;
+import app.bpartners.api.file.bucket.CustomBucketComponent;
 import app.bpartners.api.model.Attachment;
 import app.bpartners.api.model.CustomerExportHistory;
 import app.bpartners.api.repository.jpa.CustomerExportHistoryJpaRepository;
@@ -30,7 +30,7 @@ class CustomerExportHistorySavedServiceTest {
   SesService emailServiceMock = mock(SesService.class);
   CustomerExportHistoryJpaRepository customerExportHistoryJpaRepositoryMock =
       mock(CustomerExportHistoryJpaRepository.class);
-  BucketComponent bucketComponentMock = mock(BucketComponent.class);
+  CustomBucketComponent bucketComponentMock = mock(CustomBucketComponent.class);
   FileWriter fileWriterMock = mock(FileWriter.class);
   TemplateResolverEngine templateResolverEngine = new TemplateResolverEngine();
   SesConf sesConfMock = mock(SesConf.class);

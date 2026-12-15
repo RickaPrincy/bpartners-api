@@ -21,7 +21,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @PojaGenerated
-@SuppressWarnings("all")
 @RestController
 @AllArgsConstructor
 public class HealthBucketController {
@@ -59,9 +58,9 @@ public class HealthBucketController {
 
   private File can_upload_file_then_download_file(File toUpload, String bucketKey)
       throws IOException {
-    bucketComponent.upload(toUpload, bucketKey, true);
+    bucketComponent.upload(toUpload, bucketKey);
 
-    var downloaded = bucketComponent.download(bucketKey, true);
+    var downloaded = bucketComponent.download(bucketKey);
     var downloadedContent = Files.readString(downloaded.toPath());
     var uploadedContent = Files.readString(toUpload.toPath());
     if (!uploadedContent.equals(downloadedContent)) {
@@ -72,7 +71,7 @@ public class HealthBucketController {
   }
 
   private FileHash can_upload_directory(File toUpload, String bucketKey) {
-    var hash = bucketComponent.upload(toUpload, bucketKey, true);
+    var hash = bucketComponent.upload(toUpload, bucketKey);
     if (!NONE.equals(hash.algorithm())) {
       throw new RuntimeException("FileHashAlgorithm.NONE expected but got: " + hash.algorithm());
     }

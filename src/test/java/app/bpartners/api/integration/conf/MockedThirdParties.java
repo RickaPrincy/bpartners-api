@@ -1,6 +1,6 @@
 package app.bpartners.api.integration.conf;
 
-import app.bpartners.api.conf.FacadeIT;
+import app.bpartners.api.conf.CustomFacadeIT;
 import app.bpartners.api.endpoint.SentryConf;
 import app.bpartners.api.endpoint.event.EventProducer;
 import app.bpartners.api.endpoint.rest.security.cognito.CognitoComponent;
@@ -16,7 +16,7 @@ import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.boot.test.web.server.LocalServerPort;
 
 @AutoConfigureMockMvc
-public class MockedThirdParties extends FacadeIT {
+public class MockedThirdParties extends CustomFacadeIT {
   @LocalServerPort protected int localPort;
   @MockBean protected PaymentScheduleService paymentScheduleService;
   @MockBean protected BuildingPermitConf buildingPermitConf;

@@ -26,7 +26,7 @@ import app.bpartners.api.endpoint.rest.validator.CreateInvoiceExportRequestValid
 import app.bpartners.api.endpoint.rest.validator.InvoiceReferenceValidator;
 import app.bpartners.api.endpoint.rest.validator.UpdateInvoiceStatusRestValidator;
 import app.bpartners.api.endpoint.rest.validator.UpdatePaymentRegValidator;
-import app.bpartners.api.file.bucket.BucketComponent;
+import app.bpartners.api.file.bucket.CustomBucketComponent;
 import app.bpartners.api.model.User;
 import app.bpartners.api.model.exception.ForbiddenException;
 import app.bpartners.api.model.subscription.SubscriptionInvoiceYearSummary;
@@ -51,7 +51,7 @@ class InvoiceControllerTest {
   InvoicesSummaryRestMapper invoicesSummaryRestMapperMock = mock();
   InvoiceSummaryService invoiceSummaryServiceMock = mock();
   InvoiceExportRequestService invoiceExportRequestServiceMock = mock();
-  BucketComponent bucketComponentMock = mock();
+  CustomBucketComponent bucketComponentMock = mock();
   InvoiceExportRequestRestMapper invoiceExportRequestRestMapper =
       new InvoiceExportRequestRestMapper(bucketComponentMock);
   UpdateInvoiceStatusRestValidator updateInvoiceStatusRestValidatorMock = mock();

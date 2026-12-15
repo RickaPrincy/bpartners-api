@@ -12,7 +12,7 @@ import static org.mockito.Mockito.*;
 import app.bpartners.api.endpoint.event.EventProducer;
 import app.bpartners.api.endpoint.event.model.CustomerExportHistorySaved;
 import app.bpartners.api.endpoint.event.model.UpcomingDebitedCustomerExportRequested;
-import app.bpartners.api.file.bucket.BucketComponent;
+import app.bpartners.api.file.bucket.CustomBucketComponent;
 import app.bpartners.api.model.*;
 import app.bpartners.api.payment.UserSubscriptionConf;
 import app.bpartners.api.repository.jpa.CustomerExportHistoryJpaRepository;
@@ -38,7 +38,7 @@ class UpcomingDebitedCustomerExportRequestedServiceTest {
   UpcomingUserDebitService upcomingUserDebitServiceMock = mock(UpcomingUserDebitService.class);
   UserSubscriptionConf userSubscriptionConfMock = mock(UserSubscriptionConf.class);
   CustomerExportFunction customerExportFunctionMock = mock(CustomerExportFunction.class);
-  BucketComponent bucketComponentMock = mock(BucketComponent.class);
+  CustomBucketComponent bucketComponentMock = mock(CustomBucketComponent.class);
   CustomerExportHistoryJpaRepository customerExportHistoryJpaRepositoryMock =
       mock(CustomerExportHistoryJpaRepository.class);
   EventProducer eventProducerMock = mock(EventProducer.class);

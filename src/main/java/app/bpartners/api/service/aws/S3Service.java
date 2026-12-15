@@ -2,7 +2,7 @@ package app.bpartners.api.service.aws;
 
 import app.bpartners.api.endpoint.rest.model.FileType;
 import app.bpartners.api.file.BucketKeyRetriever;
-import app.bpartners.api.file.bucket.BucketComponent;
+import app.bpartners.api.file.bucket.CustomBucketComponent;
 import app.bpartners.api.file.hash.FileHash;
 import java.io.File;
 import java.time.Duration;
@@ -15,7 +15,7 @@ import org.springframework.stereotype.Service;
 @Service
 @AllArgsConstructor
 public class S3Service {
-  private final BucketComponent bucketComponent;
+  private final CustomBucketComponent bucketComponent;
   private final BucketKeyRetriever bucketKeyRetriever;
 
   public String presignURL(

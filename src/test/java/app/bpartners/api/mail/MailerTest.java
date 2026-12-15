@@ -24,10 +24,11 @@ class MailerTest {
   EmailConf emailConfMock = mock();
   SesClient sesClientMock = mock();
 
-  Mailer subject() {
+  SubjectPrefixingMailer subject() {
     when(emailConfMock.getSesSource()).thenReturn(SES_SOURCE);
     when(emailConfMock.getSesClient()).thenReturn(sesClientMock);
-    return new Mailer(emailConfMock, new FileTyper(), new EmailSubjectPrefixer("preprod"));
+    return new SubjectPrefixingMailer(
+        emailConfMock, new FileTyper(), new EmailSubjectPrefixer("preprod"));
   }
 
   @Test

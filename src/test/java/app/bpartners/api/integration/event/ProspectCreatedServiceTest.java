@@ -10,7 +10,7 @@ import static org.mockito.Mockito.*;
 
 import app.bpartners.api.endpoint.event.model.ProspectCreated;
 import app.bpartners.api.file.FileWriter;
-import app.bpartners.api.file.bucket.BucketComponent;
+import app.bpartners.api.file.bucket.CustomBucketComponent;
 import app.bpartners.api.model.AccountHolder;
 import app.bpartners.api.model.Attachment;
 import app.bpartners.api.model.prospect.Prospect;
@@ -30,7 +30,7 @@ class ProspectCreatedServiceTest {
   AccountHolderRepository accountHolderRepositoryMock = mock();
   SesService sesServiceMock = mock();
   TemplateResolverEngine templateResolverEngineMock = mock();
-  BucketComponent bucketComponentMock = mock();
+  CustomBucketComponent bucketComponentMock = mock();
   FileWriter fileWriterMock = mock();
 
   ProspectCreatedService subject =

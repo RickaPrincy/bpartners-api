@@ -8,7 +8,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-import app.bpartners.api.conf.FacadeIT;
+import app.bpartners.api.conf.CustomFacadeIT;
 import app.bpartners.api.endpoint.SentryConf;
 import app.bpartners.api.endpoint.event.EventProducer;
 import app.bpartners.api.endpoint.rest.api.UserAccountsApi;
@@ -35,7 +35,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 
 @Testcontainers
 @AutoConfigureMockMvc
-class LegalFileIT extends FacadeIT {
+class LegalFileIT extends CustomFacadeIT {
   @LocalServerPort protected int localPort;
   @MockBean protected PaymentScheduleService paymentScheduleService;
   @MockBean BuildingPermitConf buildingPermitConf;

@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-import app.bpartners.api.file.bucket.BucketConf;
+import app.bpartners.api.file.bucket.CustomBucketConf;
 import app.bpartners.api.file.bucket.BucketUploadComponent;
 import java.time.Duration;
 import org.junit.jupiter.api.Test;
@@ -20,7 +20,7 @@ import software.amazon.awssdk.services.s3.presigner.S3Presigner;
 
 class BucketUploadComponentTest {
   private static final String BUCKET = "test-bucket";
-  private final BucketConf bucketConfMock = mock(BucketConf.class);
+  private final CustomBucketConf bucketConfMock = mock(CustomBucketConf.class);
   private final S3Client s3ClientMock = mock(S3Client.class);
   private final BucketUploadComponent subject = new BucketUploadComponent(bucketConfMock);
 

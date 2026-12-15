@@ -13,7 +13,7 @@ import software.amazon.awssdk.services.s3.presigner.model.PutObjectPresignReques
 @Component
 @AllArgsConstructor
 public class BucketUploadComponent {
-  private final BucketConf bucketConf;
+  private final CustomBucketConf bucketConf;
 
   public URL presignUpload(String bucketKey, long contentLength, Duration expiration) {
     var putObjectRequest =
