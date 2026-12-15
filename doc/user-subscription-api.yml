@@ -739,6 +739,10 @@ components:
         - ROOF_ANALYSIS
         - ROOF_MODEL_3D
         - IMAGE_ACCESS
+      x-enum-varnames:
+        - ROOF_ANALYSIS
+        - ROOF_MODEL_3D
+        - IMAGE_ACCESS
     ConsumptionUnit:
       type: string
       enum:

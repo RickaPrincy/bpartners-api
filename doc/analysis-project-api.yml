@@ -254,6 +254,9 @@ components:
       enum:
         - ANALYSIS_2D
         - MODEL_3D
+      x-enum-varnames:
+        - ANALYSIS_2D
+        - MODEL_3D
     AnalysisProjectPhase:
       type: string
       enum:
