@@ -9,9 +9,11 @@ import app.bpartners.api.repository.validator.AddressValidator;
 import com.google.maps.errors.ApiException;
 import java.io.IOException;
 import lombok.extern.slf4j.Slf4j;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
 @Slf4j
+@Disabled("Needs real external API keys (Stripe, Google, GeoData): disabled on this fork")
 class GeoCodeApiTest {
   AddressValidator addressValidator = new AddressValidator();
   GeoCodeApi geoCodeApi = new GeoCodeApi(System.getenv("GOOGLE_GEOCODE_API_KEY"), addressValidator);

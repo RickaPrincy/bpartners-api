@@ -38,9 +38,10 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import lombok.SneakyThrows;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 
-// @Disabled("Local use only: needs a Stripe test-mode key in STRIPE_PRIVATE_API_KEY")
+@Disabled("Needs real external API keys (Stripe, Google, GeoData): disabled on this fork")
 class SubscriptionCalendarAlignmentLocalIT {
   private static final String API_KEY_ENV = "STRIPE_PRIVATE_API_KEY";
   private static final ZoneId PARIS = ZoneId.of("Europe/Paris");

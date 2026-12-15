@@ -145,6 +145,7 @@ class SubscriptionServiceIT extends StripeMockedThirdParties {
   }
 
   @Test
+  @Disabled("Needs real external API keys (Stripe, Google, GeoData): disabled on this fork")
   void create_list_delete_customers() {
     var user = userRepository.findByEmail("jane@email.com").orElseThrow();
 
@@ -175,6 +176,7 @@ class SubscriptionServiceIT extends StripeMockedThirdParties {
   }
 
   @Test
+  @Disabled("Needs real external API keys (Stripe, Google, GeoData): disabled on this fork")
   void cancel_user_subscription_ko() {
     var user = userRepository.findByEmail("jane@email.com").orElseThrow();
 
@@ -210,6 +212,7 @@ class SubscriptionServiceIT extends StripeMockedThirdParties {
   }
 
   @Test
+  @Disabled("Needs real external API keys (Stripe, Google, GeoData): disabled on this fork")
   void initiate_setup() {
     var actual =
         stripeSetupService.setupCheckoutSession(
@@ -377,6 +380,7 @@ class SubscriptionServiceIT extends StripeMockedThirdParties {
   }
 
   @Test
+  @Disabled("Needs real external API keys (Stripe, Google, GeoData): disabled on this fork")
   void add_product_and_initiate_subscriptions() throws StripeException {
     var logCaptor = new LogCaptor();
     logCaptor.configure(SubscriptionService.class);
