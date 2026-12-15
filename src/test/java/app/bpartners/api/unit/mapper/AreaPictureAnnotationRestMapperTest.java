@@ -3,6 +3,7 @@ package app.bpartners.api.unit.mapper;
 import static java.util.UUID.randomUUID;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
@@ -166,7 +167,8 @@ class AreaPictureAnnotationRestMapperTest {
     assertEquals("John Doe", actual.get(1).getProspectName());
     assertEquals("Jane Smith", actual.get(2).getProspectName());
     assertEquals("file_1", actual.get(0).getAreaPicture().getFileId());
-    assertEquals(null, actual.get(0).getAnnotations());
+    var draftAnnotations = actual.get(0).getAnnotations();
+    assertTrue(draftAnnotations == null || draftAnnotations.isEmpty());
   }
 
   @Test

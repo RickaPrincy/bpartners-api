@@ -94,6 +94,8 @@ class SubscriptionControllerTest {
                 .name("Essentiel")
                 .description("desc")
                 .features(List.of("f1"))
+                .featureSections(null)
+                .comparisonEntries(null)
                 .inheritedFromPlanName(null)
                 .billingType(SubscriptionBillingType.COMMITMENT)
                 .priceInCentsWithVat(5880L)

@@ -17,7 +17,9 @@ class EmailRestValidatorTest {
 
   @Test
   void create_email_with_empty_attributes_ko() {
-    var actual = assertThrows(BadRequestException.class, () -> subject.accept(new CreateEmail()));
+    var actual =
+        assertThrows(
+            BadRequestException.class, () -> subject.accept(new CreateEmail().recipients(null)));
 
     assertEquals(
         "Attribute `id` is mandatory. "

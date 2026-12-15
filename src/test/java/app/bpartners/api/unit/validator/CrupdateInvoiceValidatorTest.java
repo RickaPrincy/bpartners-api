@@ -66,6 +66,14 @@ class CrupdateInvoiceValidatorTest {
   }
 
   @Test
+  void in_instalment_without_payment_regulations_is_not_validated_whether_null_or_empty() {
+    var base = validInvoice().paymentType(CrupdateInvoice.PaymentTypeEnum.IN_INSTALMENT);
+
+    assertDoesNotThrow(() -> validator.accept(base.paymentRegulations(null)));
+    assertDoesNotThrow(() -> validator.accept(base.paymentRegulations(List.of())));
+  }
+
+  @Test
   void invalid_invoice() {
     CrupdateInvoice invoice = new CrupdateInvoice().status(null);
     assertThrows(BadRequestException.class, () -> validator.accept(invoice));

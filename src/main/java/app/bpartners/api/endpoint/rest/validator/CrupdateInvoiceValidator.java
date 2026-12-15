@@ -40,7 +40,10 @@ public class CrupdateInvoiceValidator implements Consumer<CrupdateInvoice> {
               + "CASH type is set by default");
       invoice.setPaymentType(CASH);
     }
-    if (invoice.getPaymentType() == IN_INSTALMENT && invoice.getPaymentRegulations() != null) {
+    // No payment regulation (null or empty, which the mapper treats the same) is not validated
+    if (invoice.getPaymentType() == IN_INSTALMENT
+        && invoice.getPaymentRegulations() != null
+        && !invoice.getPaymentRegulations().isEmpty()) {
       if (invoice.getPaymentRegulations().size() < 2) {
         log.info("payment = {}", invoice.getPaymentRegulations().size());
         exceptionBuilder.append("Multiple payments request more than one payment");
